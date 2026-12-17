@@ -4,9 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>國際跳棋 International Draughts</title>
+<title>國際跳棋｜International Draughts</title>
 
 <style>
+/* =================================
+   1. 全域設定
+================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -15,9 +19,28 @@
 
 body {
     font-family: "Microsoft JhengHei", sans-serif;
-    background: radial-gradient(ellipse at 50% 20%, #fffdf8, #f3eee6 65%, #e5dbce);
-    color: #49382e;
+    color: #3e2b20;
     min-height: 100vh;
+
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(177,133,91,.22), transparent 42%),
+        radial-gradient(ellipse at 85% 75%, rgba(92,58,37,.28), transparent 45%),
+        linear-gradient(135deg, #c5b19a, #a99178 50%, #c7b39d);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: repeating-linear-gradient(
+        115deg,
+        transparent 0,
+        rgba(255,255,255,.025) 2px,
+        transparent 4px,
+        transparent 9px
+    );
 }
 
 button {
@@ -25,27 +48,39 @@ button {
     cursor: pointer;
 }
 
-/* 頁首 */
+/* =================================
+   2. 頁首
+================================= */
+
 header {
     text-align: center;
-    padding: 28px;
-    background: linear-gradient(145deg, #eee3d4, #e2d2bf);
-    border-bottom: 2px solid #b99b7b;
-    box-shadow: 0 4px 12px rgba(75,48,28,.08);
+    padding: 30px 15px;
+
+    background: linear-gradient(135deg,#493021,#68462e 55%,#493021);
+
+    border-bottom: 2px solid #a57c52;
+
+    box-shadow:
+        0 5px 15px rgba(35,22,13,.28),
+        inset 0 1px rgba(255,255,255,.12);
 }
 
 header h1 {
-    color: #634633;
+    color: #f0dfc4;
     letter-spacing: 4px;
     font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0,0,0,.3);
 }
 
 header p {
-    color: #8b7561;
-    margin-top: 8px;
+    color: #d1b89a;
+    margin-top: 9px;
 }
 
-/* 流程控制 */
+/* =================================
+   3. 頁面流程
+================================= */
+
 input[type="radio"] {
     display: none;
 }
@@ -53,17 +88,22 @@ input[type="radio"] {
 .panel {
     display: none;
     width: 90%;
-    max-width: 900px;
-    margin: 40px auto;
+    max-width: 950px;
+    margin: 42px auto;
     padding: 38px;
-    background: #fbf8f2;
-    border: 1px solid rgba(174,145,112,.3);
-    border-radius: 15px;
-    box-shadow:
-        0 4px 8px rgba(79,55,35,.04),
-        0 12px 28px rgba(79,55,35,.10),
-        0 25px 45px rgba(79,55,35,.05);
+
     text-align: center;
+
+    background: linear-gradient(145deg,#eee2d1,#dfcdb7 55%,#eadcc9);
+
+    border: 1px solid rgba(111,77,48,.35);
+    border-radius: 15px;
+
+    box-shadow:
+        inset 0 1px rgba(255,255,255,.75),
+        0 4px 8px rgba(48,30,17,.10),
+        0 12px 28px rgba(48,30,17,.17),
+        0 25px 45px rgba(48,30,17,.10);
 }
 
 #step-intro:checked ~ .intro,
@@ -75,35 +115,43 @@ input[type="radio"] {
 }
 
 .panel h2 {
-    color: #684a35;
+    color: #533824;
     margin-bottom: 20px;
 }
 
 .panel p {
+    color: #71563f;
     line-height: 1.8;
-    color: #776657;
 }
 
-/* 按鈕 */
+/* =================================
+   4. 按鈕
+================================= */
+
 .btn {
     display: inline-block;
     padding: 13px 28px;
     margin: 15px 8px 0;
-    background: #987252;
-    color: #fffaf3;
-    border: none;
+
+    background: linear-gradient(145deg,#956b45,#69452c);
+    color: #fff0db;
+
+    border: 1px solid rgba(76,46,25,.35);
     border-radius: 8px;
+
     font-size: 16px;
+
     box-shadow:
-        0 3px 5px rgba(65,40,20,.15),
-        inset 0 1px 1px rgba(255,255,255,.2);
-    transition: all .2s ease;
+        inset 0 1px rgba(255,255,255,.22),
+        0 3px 5px rgba(50,29,16,.25),
+        0 5px 9px rgba(50,29,16,.12);
+
+    transition: .2s;
 }
 
 .btn:hover {
-    background: #79583e;
+    background: linear-gradient(145deg,#a77b50,#795237);
     transform: translateY(-2px);
-    box-shadow: 0 5px 9px rgba(65,40,20,.2);
 }
 
 .btn:active {
@@ -111,20 +159,12 @@ input[type="radio"] {
 }
 
 .btn.secondary {
-    background: #c4ad93;
-    color: #49382e;
-}
-
-.btn.secondary:hover {
-    background: #b49a7d;
+    background: linear-gradient(145deg,#d2b797,#ae8e6b);
+    color: #422d1c;
 }
 
 .btn.danger {
-    background: #a36d61;
-}
-
-.btn.danger:hover {
-    background: #89564b;
+    background: linear-gradient(145deg,#9e6252,#713e34);
 }
 
 .btn:disabled {
@@ -133,206 +173,256 @@ input[type="radio"] {
     transform: none;
 }
 
-/* 規則 */
+/* =================================
+   5. 規則說明
+================================= */
+
 .rule-list {
-    max-width: 650px;
+    max-width: 680px;
     margin: 20px auto;
+    padding-left: 25px;
     text-align: left;
     line-height: 2;
-    color: #665344;
+    color: #654b36;
 }
 
 .rule-list li {
     margin-bottom: 8px;
 }
 
-/* 模式與難度 */
+/* =================================
+   6. 模式與難度
+================================= */
+
 .mode-options {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 22px;
     margin-top: 30px;
 }
 
 .mode-card {
     width: 230px;
-    padding: 25px;
-    background: #f1e7d9;
-    border: 1px solid #d8c4ac;
-    border-radius: 12px;
-    color: #594333;
-    box-shadow:
-        0 3px 6px rgba(75,50,30,.06),
-        0 8px 15px rgba(75,50,30,.07);
-    transition: all .25s ease;
-}
+    padding: 26px;
 
-.mode-card:hover {
-    border-color: #a98561;
-    background: #e8d9c6;
-    transform: translateY(-4px);
-    box-shadow: 0 7px 15px rgba(75,50,30,.12);
+    background: linear-gradient(145deg,#e4d1b9,#d2b99c);
+    border: 1px solid #b28e68;
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.65),
+        0 4px 7px rgba(65,39,22,.12),
+        0 9px 16px rgba(65,39,22,.10);
+
+    transition: .25s;
 }
 
 .mode-card h3 {
-    color: #775337;
+    color: #533824;
     margin-bottom: 12px;
 }
 
 .mode-card p {
-    color: #806e5c;
+    color: #74563e;
 }
 
 .mode-card .btn {
     pointer-events: none;
 }
 
-/* 遊戲版面 */
+.mode-card:hover {
+    background: linear-gradient(145deg,#eedcc5,#dbc1a3);
+    border-color: #946b45;
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 8px 15px rgba(65,39,22,.16),
+        0 16px 25px rgba(65,39,22,.12);
+}
+
+/* =================================
+   7. 遊戲版面
+================================= */
+
 .game-layout {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 30px;
     flex-wrap: wrap;
+    gap: 30px;
     margin-top: 25px;
 }
 
-/* 棋盤 */
+/* =================================
+   8. 棋盤外框
+================================= */
+
 .board {
-    width: min(500px, 85vw);
+    width: min(520px,85vw);
     aspect-ratio: 1;
+
     display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    grid-template-rows: repeat(10, 1fr);
-    background: #76523b;
-    border: 11px solid #68452f;
+    grid-template-columns: repeat(10,1fr);
+    grid-template-rows: repeat(10,1fr);
+
+    background: #50321f;
+    border: 12px solid #50321f;
     border-radius: 5px;
+
     overflow: hidden;
     position: relative;
 
     box-shadow:
-        inset 0 0 0 2px rgba(255,235,205,.15),
-        inset 0 0 12px rgba(35,20,10,.25),
-        0 3px 3px rgba(255,255,255,.45),
-        0 8px 12px rgba(63,39,23,.18),
-        0 18px 30px rgba(63,39,23,.18);
+        inset 0 0 0 2px #a47a50,
+        inset 0 0 0 5px #63432c,
+        inset 0 0 14px rgba(0,0,0,.45),
+        0 2px 3px rgba(255,240,215,.4),
+        0 7px 12px rgba(38,22,12,.3),
+        0 16px 28px rgba(38,22,12,.28),
+        0 28px 48px rgba(38,22,12,.15);
 }
 
 .board::before {
     content: "";
     position: absolute;
-    inset: -11px;
-    border: 2px solid rgba(255,230,195,.22);
+    inset: -12px;
+    border: 2px solid rgba(224,188,143,.4);
     pointer-events: none;
     z-index: 2;
 }
 
-/* 棋盤格 */
+/* =================================
+   9. 棋盤格
+================================= */
+
 .square {
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    border: none;
     padding: 0;
+    border: none;
 }
 
 .square.light {
     background:
-        linear-gradient(145deg, rgba(255,255,255,.3), transparent 55%, rgba(139,101,62,.08)),
-        repeating-linear-gradient(0deg, rgba(160,120,75,.025) 0px, rgba(160,120,75,.025) 1px, transparent 1px, transparent 5px),
-        #f1e5d1;
+        linear-gradient(135deg,rgba(255,250,235,.65),transparent 45%,rgba(143,102,63,.13)),
+        repeating-linear-gradient(3deg,transparent 0,rgba(145,104,65,.07) 1px,transparent 3px,transparent 8px),
+        linear-gradient(145deg,#e9d8bd,#d9c09b 60%,#e5d1b0);
 
     box-shadow:
-        inset 1px 1px 2px rgba(255,255,255,.4),
-        inset -1px -1px 2px rgba(120,85,52,.12);
+        inset 1px 1px 3px rgba(255,255,255,.65),
+        inset -2px -2px 4px rgba(111,75,43,.15);
 }
 
 .square.dark {
     background:
-        linear-gradient(145deg, rgba(255,255,255,.12), transparent 55%, rgba(35,20,10,.12)),
-        repeating-linear-gradient(0deg, rgba(255,230,200,.035) 0px, rgba(255,230,200,.035) 1px, transparent 1px, transparent 6px),
-        #987456;
+        linear-gradient(135deg,rgba(255,221,179,.14),transparent 42%,rgba(0,0,0,.23)),
+        repeating-linear-gradient(2deg,transparent 0,rgba(255,226,193,.06) 1px,transparent 3px,transparent 7px),
+        linear-gradient(145deg,#805638,#583720 60%,#71482c);
 
     cursor: pointer;
 
     box-shadow:
-        inset 1px 1px 2px rgba(255,225,190,.12),
-        inset -1px -1px 3px rgba(40,20,10,.2);
+        inset 1px 1px 3px rgba(255,226,190,.12),
+        inset -2px -2px 5px rgba(0,0,0,.27);
 }
 
 .square.selected {
-    outline: 3px solid #d5ad65;
+    outline: 3px solid #e9bd72;
     outline-offset: -3px;
-    box-shadow: inset 0 0 12px rgba(222,178,95,.5);
+    box-shadow: inset 0 0 15px rgba(239,189,103,.5);
 }
 
 .square.valid::after {
     content: "";
+    position: absolute;
     width: 22%;
     height: 22%;
     border-radius: 50%;
-    background: rgba(241,218,173,.9);
-    box-shadow: 0 2px 5px rgba(50,30,15,.25);
-    position: absolute;
+    background: rgba(248,222,172,.9);
+
+    box-shadow:
+        0 2px 5px rgba(0,0,0,.35),
+        inset 0 1px 2px rgba(255,255,255,.8);
 }
 
-/* 棋子 */
+/* =================================
+   10. 棋子
+================================= */
+
 .piece {
-    width: 76%;
+    width: 80%;
     aspect-ratio: 1;
     border-radius: 50%;
     position: relative;
     z-index: 1;
     pointer-events: none;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+    transition: .2s;
 }
 
-/* 黑棋：深胡桃木 */
+.piece::before {
+    content: "";
+    position: absolute;
+    inset: 9%;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.18),
+        0 1px 2px rgba(0,0,0,.08);
+}
+
+/* 黑棋 */
 .piece.black {
-    background:
-        radial-gradient(
-            ellipse at 34% 23%,
-            #886347 0%,
-            #68452f 32%,
-            #4c2d1d 76%,
-            #382115 100%
-        );
+    background: radial-gradient(
+        ellipse at 30% 18%,
+        #a47b56 0%,
+        #805638 18%,
+        #603c26 45%,
+        #422719 76%,
+        #2d1a12 100%
+    );
 
     border: none;
 
     box-shadow:
-        inset 0 2px 3px rgba(255,235,205,.22),
-        inset 0 -5px 5px rgba(0,0,0,.3),
-        0 2px 2px rgba(40,25,15,.3),
-        0 6px 8px rgba(40,25,15,.22);
+        inset 0 2px 4px rgba(255,232,204,.3),
+        inset 0 -5px 7px rgba(0,0,0,.42),
+        inset 2px 0 4px rgba(255,255,255,.08),
+        0 2px 2px rgba(0,0,0,.35),
+        0 5px 5px rgba(0,0,0,.28),
+        0 8px 10px rgba(0,0,0,.22);
 }
 
-/* 白棋：淺楓木 */
+/* 白棋 */
 .piece.white {
-    background:
-        radial-gradient(
-            ellipse at 34% 23%,
-            #fff0d4 0%,
-            #e8c99d 48%,
-            #d2ad7c 85%,
-            #b78e5e 100%
-        );
+    background: radial-gradient(
+        ellipse at 30% 18%,
+        #fff1d5 0%,
+        #f2d7aa 22%,
+        #dcb77f 55%,
+        #bd905b 82%,
+        #9f7144 100%
+    );
 
     border: none;
 
     box-shadow:
-        inset 0 2px 3px rgba(255,255,255,.65),
-        inset 0 -5px 5px rgba(120,80,40,.16),
-        0 2px 2px rgba(75,50,30,.22),
-        0 6px 8px rgba(75,50,30,.17);
+        inset 0 3px 4px rgba(255,255,255,.72),
+        inset 0 -5px 7px rgba(111,71,35,.25),
+        inset 2px 0 4px rgba(255,255,255,.25),
+        0 2px 2px rgba(65,40,20,.25),
+        0 5px 6px rgba(65,40,20,.2),
+        0 8px 10px rgba(65,40,20,.15);
 }
 
 /* 王棋 */
 .piece.king::after {
     content: "♛";
-    font-size: clamp(12px, 3vw, 25px);
+    font-size: clamp(12px,3vw,25px);
     position: absolute;
     inset: 0;
     display: flex;
@@ -341,52 +431,59 @@ input[type="radio"] {
 }
 
 .piece.black.king::after {
-    color: #ead6b5;
-    text-shadow: 0 1px 3px rgba(0,0,0,.4);
+    color: #f0d8b5;
+    text-shadow: 0 1px 2px rgba(0,0,0,.7);
 }
 
 .piece.white.king::after {
-    color: #795033;
-    text-shadow: 0 1px 2px rgba(255,255,255,.5);
+    color: #704322;
+    text-shadow: 0 1px 2px rgba(255,255,255,.6);
 }
 
-/* 遊戲資訊 */
+/* =================================
+   11. 遊戲資訊
+================================= */
+
 .game-info {
-    width: 230px;
+    width: 235px;
     padding: 25px;
-    background: linear-gradient(145deg, #f6ecde, #e9dac6);
-    border: 1px solid #deccb6;
+
+    background: linear-gradient(145deg,#e8d5bd,#cbb194 65%,#dfc8ac);
+
+    border: 1px solid #b18b65;
     border-radius: 10px;
 
     box-shadow:
-        0 4px 8px rgba(75,50,30,.06),
-        0 10px 20px rgba(75,50,30,.10);
+        inset 0 1px 2px rgba(255,255,255,.65),
+        0 5px 10px rgba(52,32,18,.12),
+        0 12px 22px rgba(52,32,18,.13);
 }
 
 .game-info h3 {
-    color: #725037;
+    color: #553922;
     margin-bottom: 20px;
 }
 
 .turn {
-    background: linear-gradient(145deg, #fffaf2, #f1e7d9);
-    border: 1px solid #e5d7c5;
+    background: linear-gradient(145deg,#f4e7d3,#ddc5a6);
+    border: 1px solid #c5a681;
     padding: 15px;
     border-radius: 8px;
     margin-bottom: 20px;
 
     box-shadow:
-        inset 0 1px 3px rgba(255,255,255,.8),
-        0 3px 6px rgba(75,50,30,.06);
+        inset 0 2px 3px rgba(255,255,255,.7),
+        0 3px 7px rgba(65,39,22,.12);
 }
 
 .turn h2 {
-    color: #644831;
-    margin: 10px 0 0;
+    color: #533824;
+    margin-top: 10px;
 }
 
 .game-info p {
-    color: #77614e;
+    color: #65482f;
+    margin-bottom: 8px;
 }
 
 .game-info .btn {
@@ -397,26 +494,32 @@ input[type="radio"] {
 
 #gameMessage {
     margin-top: 15px;
-    color: #8b6544;
     line-height: 1.7;
 }
 
 .game-description {
     margin-top: 20px;
-    color: #927c66;
+    color: #60452f;
     font-size: 14px;
 }
 
 footer {
     text-align: center;
-    color: #a18d79;
+    color: #60452f;
     padding: 25px;
 }
 
-/* 手機版 */
-@media (max-width: 650px) {
+/* =================================
+   12. 手機版
+================================= */
+
+@media(max-width:650px) {
     .panel {
-        padding: 20px;
+        padding: 22px;
+    }
+
+    .board {
+        border-width: 7px;
     }
 
     .game-layout {
@@ -424,15 +527,17 @@ footer {
     }
 
     .game-info {
-        width: min(100%, 500px);
-    }
-
-    .board {
-        border-width: 7px;
+        width: min(100%,520px);
     }
 
     .piece {
+        width: 78%;
         transform: translateY(-1px);
+    }
+
+    header h1 {
+        font-size: 23px;
+        letter-spacing: 2px;
     }
 }
 </style>
@@ -457,7 +562,6 @@ footer {
 <section class="panel intro">
     <h2>歡迎來到國際跳棋！</h2>
     <p>在開始遊戲之前，請問您是否需要了解遊戲規則？</p>
-
     <label for="step-rules" class="btn">需要規則說明</label>
     <label for="step-mode" class="btn secondary">不需要，直接開始</label>
 </section>
@@ -465,7 +569,6 @@ footer {
 <!-- 規則說明 -->
 <section class="panel rules">
     <h2>國際跳棋遊戲規則</h2>
-
     <ul class="rule-list">
         <li>棋盤為 10 × 10 格，只有深色格可以放置棋子。</li>
         <li>雙方各有 20 顆棋子，分為黑方與白方。</li>
@@ -477,11 +580,10 @@ footer {
         <li>王棋可以沿斜線移動多格，也可以進行遠距離吃子。</li>
         <li>當對手沒有棋子或沒有合法棋步時，即獲勝。</li>
     </ul>
-
     <label for="step-mode" class="btn">我了解了，繼續</label>
 </section>
 
-<!-- 對戰模式 -->
+<!-- 選擇模式 -->
 <section class="panel mode">
     <h2>選擇對戰模式</h2>
     <p>請選擇您想要的遊戲方式。</p>
@@ -553,19 +655,17 @@ footer {
         </aside>
     </div>
 
-    <p class="game-description">
-        黑方先行，祝您遊戲愉快！
-    </p>
+    <p class="game-description">黑方先行，祝您遊戲愉快！</p>
 </section>
 
 </main>
 
-<footer>
-    International Draughts © 2026
-</footer>
+<footer>International Draughts © 2026</footer>
 
 <script>
-/* ===== 基本變數 ===== */
+/* =================================
+   1. 基本變數
+================================= */
 
 const SIZE = 10;
 const boardElement = document.getElementById("board");
@@ -574,11 +674,9 @@ let board = [];
 let turn = "black";
 let mode = "pvp";
 let difficulty = "easy";
-
 let selected = null;
 let legalMoves = [];
 let history = [];
-
 let gameOver = false;
 let aiThinking = false;
 let aiTimer = null;
@@ -588,24 +686,24 @@ const directions = [
 ];
 
 function inside(r,c) {
-    return r >= 0 && r < SIZE && c >= 0 && c < SIZE;
+    return r>=0 && r<10 && c>=0 && c<10;
 }
 
 function cloneBoard(b) {
     return b.map(row =>
-        row.map(piece => piece ? {...piece} : null)
+        row.map(p => p ? {...p} : null)
     );
 }
 
 function countPieces(color,b=board) {
     return b.flat().filter(
-        p => p && p.color === color
+        p => p && p.color===color
     ).length;
 }
 
 function snapshot() {
     return {
-        board: cloneBoard(board),
+        board:cloneBoard(board),
         turn,
         gameOver
     };
@@ -613,85 +711,78 @@ function snapshot() {
 
 function saveHistory() {
     history.push(snapshot());
-
-    if (history.length > 100) history.shift();
+    if(history.length>100) history.shift();
 }
 
-/* ===== 初始化棋盤 ===== */
+/* =================================
+   2. 初始化
+================================= */
 
 function initGame(selectedMode,selectedDifficulty="easy") {
 
     clearTimeout(aiTimer);
 
-    mode = selectedMode;
-    difficulty = selectedDifficulty;
+    mode=selectedMode;
+    difficulty=selectedDifficulty;
 
-    board = Array.from({length:SIZE},() =>
-        Array(SIZE).fill(null)
-    );
+    board=Array.from({length:10},()=>Array(10).fill(null));
 
     for(let r=0;r<4;r++) {
-        for(let c=0;c<SIZE;c++) {
+        for(let c=0;c<10;c++) {
             if((r+c)%2===1) {
-                board[r][c] = {
-                    color:"black",
-                    king:false
-                };
+                board[r][c]={color:"black",king:false};
             }
         }
     }
 
     for(let r=6;r<10;r++) {
-        for(let c=0;c<SIZE;c++) {
+        for(let c=0;c<10;c++) {
             if((r+c)%2===1) {
-                board[r][c] = {
-                    color:"white",
-                    king:false
-                };
+                board[r][c]={color:"white",king:false};
             }
         }
     }
 
-    turn = "black";
-    selected = null;
-    legalMoves = [];
-    history = [];
-    gameOver = false;
-    aiThinking = false;
+    turn="black";
+    selected=null;
+    legalMoves=[];
+    history=[];
+    gameOver=false;
+    aiThinking=false;
 
-    document.getElementById("gameMessage").textContent = "";
+    document.getElementById("gameMessage").textContent="";
 
     render();
     updateInfo();
 }
 
-/* ===== 吃子路線 ===== */
+/* =================================
+   3. 吃子搜尋
+================================= */
 
 function getCaptures(r,c,b,piece) {
 
-    const results = [];
+    const results=[];
 
     function search(current,cr,cc,captures,path,visited) {
 
-        let found = false;
+        let found=false;
 
         for(const [dr,dc] of directions) {
 
             if(!piece.king) {
 
-                const mr=cr+dr, mc=cc+dc;
-                const nr=cr+dr*2, nc=cc+dc*2;
+                const mr=cr+dr,mc=cc+dc;
+                const nr=cr+dr*2,nc=cc+dc*2;
 
                 if(!inside(nr,nc)) continue;
 
-                const enemy=current[mr]?.[mc];
+                const enemy=current[mr][mc];
 
-                if(
-                    enemy &&
-                    enemy.color!==piece.color &&
-                    !current[nr][nc] &&
-                    !visited.has(nr+","+nc)
-                ) {
+                if(enemy && enemy.color!==piece.color &&
+                   !current[nr][nc] &&
+                   !visited.has(nr+","+nc)) {
+
                     found=true;
 
                     const next=cloneBoard(current);
@@ -699,20 +790,19 @@ function getCaptures(r,c,b,piece) {
                     next[mr][mc]=null;
                     next[nr][nc]={...piece};
 
-                    const nextVisited=new Set(visited);
-                    nextVisited.add(nr+","+nc);
+                    const nv=new Set(visited);
+                    nv.add(nr+","+nc);
 
                     search(
                         next,nr,nc,
                         [...captures,[mr,mc]],
-                        [...path,[nr,nc]],
-                        nextVisited
+                        [...path,[nr,nc]],nv
                     );
                 }
 
             } else {
 
-                let nr=cr+dr, nc=cc+dc;
+                let nr=cr+dr,nc=cc+dc;
 
                 while(inside(nr,nc) && !current[nr][nc]) {
                     nr+=dr;
@@ -725,7 +815,7 @@ function getCaptures(r,c,b,piece) {
 
                 if(enemy.color===piece.color) continue;
 
-                const er=nr, ec=nc;
+                const er=nr,ec=nc;
                 nr+=dr;
                 nc+=dc;
 
@@ -740,14 +830,13 @@ function getCaptures(r,c,b,piece) {
                         next[er][ec]=null;
                         next[nr][nc]={...piece};
 
-                        const nextVisited=new Set(visited);
-                        nextVisited.add(nr+","+nc);
+                        const nv=new Set(visited);
+                        nv.add(nr+","+nc);
 
                         search(
                             next,nr,nc,
                             [...captures,[er,ec]],
-                            [...path,[nr,nc]],
-                            nextVisited
+                            [...path,[nr,nc]],nv
                         );
                     }
 
@@ -775,7 +864,9 @@ function getCaptures(r,c,b,piece) {
     return results;
 }
 
-/* ===== 一般移動 ===== */
+/* =================================
+   4. 一般移動
+================================= */
 
 function getQuietMoves(r,c,piece,b) {
 
@@ -785,10 +876,9 @@ function getQuietMoves(r,c,piece,b) {
 
         for(const [dr,dc] of directions) {
 
-            let nr=r+dr, nc=c+dc;
+            let nr=r+dr,nc=c+dc;
 
             while(inside(nr,nc) && !b[nr][nc]) {
-
                 moves.push({
                     from:[r,c],
                     to:[nr,nc],
@@ -807,7 +897,7 @@ function getQuietMoves(r,c,piece,b) {
 
         for(const dc of [-1,1]) {
 
-            const nr=r+dr, nc=c+dc;
+            const nr=r+dr,nc=c+dc;
 
             if(inside(nr,nc) && !b[nr][nc]) {
                 moves.push({
@@ -823,15 +913,17 @@ function getQuietMoves(r,c,piece,b) {
     return moves;
 }
 
-/* ===== 合法棋步 ===== */
+/* =================================
+   5. 合法棋步
+================================= */
 
 function getAllLegalMoves(color,b=board) {
 
     const captures=[];
     const quiet=[];
 
-    for(let r=0;r<SIZE;r++) {
-        for(let c=0;c<SIZE;c++) {
+    for(let r=0;r<10;r++) {
+        for(let c=0;c<10;c++) {
 
             const piece=b[r][c];
 
@@ -856,14 +948,16 @@ function getAllLegalMoves(color,b=board) {
     return quiet;
 }
 
-/* ===== 棋盤繪製 ===== */
+/* =================================
+   6. 棋盤繪製
+================================= */
 
 function render() {
 
     boardElement.innerHTML="";
 
-    for(let r=0;r<SIZE;r++) {
-        for(let c=0;c<SIZE;c++) {
+    for(let r=0;r<10;r++) {
+        for(let c=0;c<10;c++) {
 
             const square=document.createElement("button");
             square.type="button";
@@ -899,7 +993,9 @@ function render() {
     }
 }
 
-/* ===== 玩家操作 ===== */
+/* =================================
+   7. 玩家操作
+================================= */
 
 function handleClick(r,c) {
 
@@ -937,7 +1033,9 @@ function handleClick(r,c) {
     }
 }
 
-/* ===== 執行棋步 ===== */
+/* =================================
+   8. 執行棋步
+================================= */
 
 function executeMove(move) {
 
@@ -973,7 +1071,6 @@ function executeMove(move) {
     checkWinner();
 
     if(!gameOver) {
-
         render();
         updateInfo();
 
@@ -983,7 +1080,9 @@ function executeMove(move) {
     }
 }
 
-/* ===== 勝負判定 ===== */
+/* =================================
+   9. 勝負判定
+================================= */
 
 function checkWinner() {
 
@@ -1018,7 +1117,9 @@ function endGame(winner,message="") {
     updateInfo();
 }
 
-/* ===== 電腦評估 ===== */
+/* =================================
+   10. 電腦評估
+================================= */
 
 function evaluateMove(move) {
 
@@ -1069,8 +1170,6 @@ function evaluateMove(move) {
     return score;
 }
 
-/* ===== 電腦選擇棋步 ===== */
-
 function chooseComputerMove(moves) {
 
     if(difficulty==="easy") {
@@ -1097,7 +1196,9 @@ function chooseComputerMove(moves) {
     return scored[0].move;
 }
 
-/* ===== 電腦回合 ===== */
+/* =================================
+   11. 電腦回合
+================================= */
 
 function computerMove() {
 
@@ -1129,7 +1230,9 @@ function computerMove() {
     },delay);
 }
 
-/* ===== 悔棋 ===== */
+/* =================================
+   12. 悔棋
+================================= */
 
 function undoMove() {
 
@@ -1158,7 +1261,9 @@ function undoMove() {
     updateInfo();
 }
 
-/* ===== 投降 ===== */
+/* =================================
+   13. 投降
+================================= */
 
 function surrender() {
 
@@ -1173,7 +1278,9 @@ function surrender() {
     );
 }
 
-/* ===== 更新資訊 ===== */
+/* =================================
+   14. 更新資訊
+================================= */
 
 function updateInfo() {
 
@@ -1204,7 +1311,9 @@ function updateInfo() {
     }
 }
 
-/* ===== 模式選擇 ===== */
+/* =================================
+   15. 模式選擇
+================================= */
 
 document.querySelectorAll("[data-mode]").forEach(button=>{
 
@@ -1213,19 +1322,18 @@ document.querySelectorAll("[data-mode]").forEach(button=>{
         const selectedMode=button.dataset.mode;
 
         if(selectedMode==="ai") {
-
             mode="ai";
             document.getElementById("step-difficulty").checked=true;
-
         } else {
-
             initGame("pvp");
             document.getElementById("step-game").checked=true;
         }
     });
 });
 
-/* ===== 難度選擇 ===== */
+/* =================================
+   16. 難度選擇
+================================= */
 
 document.querySelectorAll("[data-difficulty]").forEach(button=>{
 
@@ -1239,7 +1347,9 @@ document.querySelectorAll("[data-difficulty]").forEach(button=>{
     });
 });
 
-/* ===== 按鈕事件 ===== */
+/* =================================
+   17. 按鈕事件
+================================= */
 
 document.getElementById("undoBtn").addEventListener(
     "click",undoMove
@@ -1253,3 +1363,4 @@ document.getElementById("surrenderBtn").addEventListener(
 
 </body>
 </html>
+ㄒ
