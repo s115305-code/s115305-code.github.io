@@ -50,6 +50,11 @@ header p{color:#d1b89a;margin-top:9px}
 #unoDeck{background:#2b2b2b;color:#f4c430;font-size:30px}
 #unoDeck:disabled{opacity:.45;cursor:not-allowed}
 footer{text-align:center;color:#60452f;padding:25px}
+#result,#leave{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(35,22,13,.65)}
+#leave[hidden],#result[hidden],#result [hidden]{display:none}
+.result-box{width:min(100%,380px);max-height:100%;overflow:auto;padding:28px 20px;text-align:center;background:#eee2d1;border:3px solid #a57c52;border-radius:15px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.result-box svg{width:180px;max-width:100%}
+.result-box h2{font-size:40px;letter-spacing:3px;color:#533824;margin:8px 0}
 @media(max-width:650px){
 .panel,.game.uno{padding:22px 10px}
 .board{border-width:7px}
@@ -144,12 +149,43 @@ header h1{font-size:23px;letter-spacing:2px}
 <p id="whiteCount"></p>
 <button class="btn danger" id="surrenderBtn">投降</button>
 <button class="btn secondary" id="undoBtn">悔棋</button>
+<button class="btn" id="sideHomeBtn">返回主頁</button>
 <p id="gameMessage"></p>
 </aside>
 </div>
 <p style="margin-top:20px">黑方先行，祝您遊戲愉快！</p>
 </section>
 </main>
+<div id="result" hidden>
+<div class="result-box" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+<div id="crownArt">
+<svg viewBox="0 0 200 150" role="img" aria-label="皇冠">
+<path d="M30 115 L18 40 L65 75 L100 20 L135 75 L182 40 L170 115 Z" fill="#f4c430" stroke="#9c6b12" stroke-width="5" stroke-linejoin="round"/>
+<rect x="30" y="115" width="140" height="22" rx="5" fill="#e0a81e" stroke="#9c6b12" stroke-width="5"/>
+<g fill="#c0392b"><circle cx="18" cy="38" r="10"/><circle cx="100" cy="18" r="11"/><circle cx="182" cy="38" r="10"/><circle cx="100" cy="92" r="12"/></g>
+<g fill="#2466a8"><circle cx="62" cy="100" r="8"/><circle cx="138" cy="100" r="8"/></g>
+</svg>
+</div>
+<div id="flagArt">
+<svg viewBox="0 0 200 160" role="img" aria-label="寫著 Failure 的旗子">
+<rect x="28" y="14" width="9" height="138" rx="4" fill="#6b4a30"/>
+<circle cx="32.5" cy="12" r="9" fill="#8c7358"/>
+<path d="M37 22 Q75 8 110 24 T184 22 L168 55 L184 92 Q145 106 110 92 T37 92 Z" fill="#6f6a66" stroke="#45413e" stroke-width="3"/>
+<text x="105" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#fff">Failure</text>
+</svg>
+</div>
+<h2 id="resultTitle"></h2>
+<button class="btn secondary" id="closeBtn">關閉通知</button>
+<button class="btn" id="homeBtn">返回主頁</button>
+</div>
+</div>
+<div id="leave" hidden>
+<div class="result-box" role="dialog" aria-modal="true" aria-labelledby="leaveTitle">
+<p id="leaveTitle">確定要離開嗎？目前的對局不會保留。</p>
+<button class="btn secondary" id="stayBtn">繼續對局</button>
+<button class="btn danger" id="leaveBtn">確定離開</button>
+</div>
+</div>
 <footer>International Draughts © 2026</footer>
 
 <script>
@@ -172,6 +208,8 @@ function show(id){
 
 function initGame(selectedMode,level="easy",useUno=false){
     clearTimeout(aiTimer);
+    $("result").hidden=true;
+    $("leave").hidden=true;
     mode=selectedMode; difficulty=level; uno=useUno;
     board=Array.from({length:10},(_,r)=>Array.from({length:10},(_,c)=>
         (r+c)%2===1&&(r<4||r>5)?{color:r<4?"black":"white",king:false}:null));
@@ -321,6 +359,17 @@ function endGame(winner,message){
     gameOver=true; aiThinking=false; steps=0;
     note=message||`${NAME[winner]}獲勝！遊戲結束。`;
     refresh();
+    showResult(winner);
+}
+
+/* 勝負通知 */
+function showResult(winner){
+    const ai=mode==="ai", won=winner===HUMAN;
+    $("crownArt").hidden=!(ai&&won);
+    $("flagArt").hidden=!(ai&&!won);
+    $("resultTitle").textContent=ai?(won?"Victory":"Defeated"):`${NAME[winner]}獲勝！`;
+    $("leave").hidden=true;
+    $("result").hidden=false;
 }
 
 /* 電腦 */
@@ -451,8 +500,16 @@ document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>initGame("ai"
 document.querySelectorAll(".uno-start").forEach(b=>b.onclick=()=>initGame("ai","medium",true));
 $("pvpCard").onclick=()=>initGame("pvp");
 $("unoDeck").onclick=draw;
+$("closeBtn").onclick=()=>$("result").hidden=true;
+$("homeBtn").onclick=()=>{clearTimeout(aiTimer);$("result").hidden=true;show("intro");};
 $("undoBtn").onclick=undoMove;
 $("surrenderBtn").onclick=surrender;
+$("sideHomeBtn").onclick=()=>{
+    if(gameOver) $("homeBtn").onclick();
+    else $("leave").hidden=false;
+};
+$("stayBtn").onclick=()=>$("leave").hidden=true;
+$("leaveBtn").onclick=()=>{$("leave").hidden=true;$("homeBtn").onclick();};
 </script>
 </body>
 </html>
