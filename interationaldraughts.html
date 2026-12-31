@@ -99,6 +99,15 @@ header h1{font-size:23px;letter-spacing:2px}
 </div>
 </section>
 
+<section class="panel" id="pvpType">
+<h2>雙人對戰</h2>
+<p>請選擇玩法。</p>
+<div class="mode-options">
+<button class="mode-card" id="pvpNormal"><h3>一般</h3><p>依國際跳棋規則輪流下棋。</p><span class="btn">選擇一般</span></button>
+<button class="mode-card" id="pvpUno"><h3>UNO</h3><p>抽牌決定可以走幾步。</p><span class="btn">選擇 UNO</span></button>
+</div>
+</section>
+
 <section class="panel" id="difficulty">
 <h2>選擇電腦難度</h2>
 <p>請選擇您想挑戰的難度。</p>
@@ -106,7 +115,7 @@ header h1{font-size:23px;letter-spacing:2px}
 <button class="mode-card" data-level="easy"><h3>簡單</h3><p>隨機選擇合法棋步。</p><span class="btn">選擇簡單</span></button>
 <button class="mode-card" data-level="medium"><h3>中等</h3><p>考慮吃子及棋盤位置。</p><span class="btn">選擇中等</span></button>
 <button class="mode-card" data-level="hard"><h3>困難</h3><p>評估棋步及對手反擊風險。</p><span class="btn">選擇困難</span></button>
-<button class="mode-card" data-go="unoAsk"><h3>UNO</h3><p>抽牌決定可以走幾步。</p><span class="btn">選擇 UNO</span></button>
+<button class="mode-card" id="aiUno"><h3>UNO</h3><p>抽牌決定可以走幾步。</p><span class="btn">選擇 UNO</span></button>
 </div>
 </section>
 
@@ -120,7 +129,7 @@ header h1{font-size:23px;letter-spacing:2px}
 <section class="panel" id="unoRules">
 <h2>UNO 模式規則</h2>
 <ul class="rule-list">
-<li>您執白棋，電腦執黑棋，電腦先抽牌，之後雙方輪流。</li>
+<li id="unoWho"></li>
 <li>抽到數字幾，就可以走幾步，可移動同一顆或不同棋子。</li>
 <li>抽到 0，本回合不能移動。</li>
 <li>抽到「交換」(⇄)，棋盤反轉，雙方交換棋子，該回合結束。</li>
@@ -217,7 +226,7 @@ function initGame(selectedMode,level="easy",useUno=false){
         (r+c)%2===1&&(r<4||r>5)?{color:r<4?"black":"white",king:false}:null));
     turn="black"; selected=null; legalMoves=[]; history=[];
     gameOver=false; aiThinking=false;
-    steps=0; deck=uno?newDeck():[]; note=uno?"請點牌堆抽牌。":"";
+    steps=0; deck=uno?newDeck():[]; note=uno?"黑方請點牌堆抽牌。":"";
     $("unoFace").textContent="";
     $("unoFace").style.background="";
     $("game").classList.toggle("uno",uno);
@@ -354,7 +363,7 @@ function endTurn(){
     turn=other(turn);
     if(turn===CPU) trails=[];
     aiThinking=mode==="ai"&&turn===CPU;
-    note=uno?(turn===HUMAN?"請點牌堆抽牌。":"電腦回合..."):"";
+    note=uno?(mode==="ai"&&turn===CPU?"電腦回合...":`${NAME[turn]}請點牌堆抽牌。`):"";
     if(!countPieces(turn)||!getAllLegalMoves(turn).length){endGame(other(turn));return;}
     refresh();
     if(aiThinking){
@@ -443,7 +452,7 @@ function draw(){
     if(gameOver) return;
     if(!deck.length) deck=newDeck();
     const card=deck.pop();
-    const who=turn===HUMAN?"您":"電腦";
+    const who=mode!=="ai"?NAME[turn]:turn===HUMAN?"您":"電腦";
     $("unoFace").textContent=card.value;
     $("unoFace").style.background=card.color;
     selected=null; legalMoves=[]; aiThinking=true;
@@ -495,12 +504,12 @@ function updateInfo(){
     $("turnDisplay").textContent=turn==="black"?"⚫ 黑方":"⚪ 白方";
     $("blackCount").textContent=`黑方：${countPieces("black")} 顆`;
     $("whiteCount").textContent=`白方：${countPieces("white")} 顆`;
-    $("modeDisplay").textContent=mode==="pvp"?"雙人對戰":"人機對戰｜"+
+    $("modeDisplay").textContent=mode==="pvp"?"雙人對戰"+(uno?"｜UNO":""):"人機對戰｜"+
         (uno?"UNO":{easy:"簡單",medium:"中等",hard:"困難"}[difficulty]);
     $("undoBtn").disabled=uno||gameOver||!canUndo();
     $("surrenderBtn").disabled=gameOver||aiThinking;
     $("gameMessage").textContent=gameOver||uno?note:(aiThinking?"電腦思考中...":"");
-    $("unoDeck").disabled=gameOver||aiThinking||steps>0||turn!==HUMAN;
+    $("unoDeck").disabled=gameOver||aiThinking||steps>0||(mode==="ai"&&turn===CPU);
     $("unoLeft").textContent=`牌堆剩 ${deck.length} 張`;
     $("unoInfo").textContent=steps?`剩餘步數：${steps}`:"";
 }
@@ -509,8 +518,17 @@ function refresh(){render();updateInfo();}
 
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
 document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>initGame("ai",b.dataset.level));
-document.querySelectorAll(".uno-start").forEach(b=>b.onclick=()=>initGame("ai","medium",true));
-$("pvpCard").onclick=()=>initGame("pvp");
+document.querySelectorAll(".uno-start").forEach(b=>b.onclick=()=>initGame(unoFor,"medium",true));
+let unoFor="ai";
+function askUno(m){
+    unoFor=m;
+    $("unoWho").textContent=m==="ai"?"您執白棋，電腦執黑棋，電腦先抽牌，之後雙方輪流。":"黑方先抽牌，之後雙方輪流抽牌。";
+    show("unoAsk");
+}
+$("pvpCard").onclick=()=>show("pvpType");
+$("pvpNormal").onclick=()=>initGame("pvp");
+$("pvpUno").onclick=()=>askUno("pvp");
+$("aiUno").onclick=()=>askUno("ai");
 $("unoDeck").onclick=draw;
 $("closeBtn").onclick=()=>$("result").hidden=true;
 $("homeBtn").onclick=()=>{clearTimeout(aiTimer);$("result").hidden=true;show("intro");};
