@@ -194,6 +194,7 @@ const DIRS=[[-1,-1],[-1,1],[1,-1],[1,1]];
 const NAME={black:"黑方",white:"白方"};
 const HUMAN="white",CPU="black"; // 人機對戰：玩家執白，電腦執黑
 let board=[],turn="black",mode="pvp",difficulty="easy",selected=null,legalMoves=[],history=[];
+let trails=[]; // 電腦走過的路徑
 let gameOver=false,aiThinking=false,aiTimer=null;
 let uno=false,steps=0,deck=[],note="";
 
@@ -208,6 +209,7 @@ function show(id){
 
 function initGame(selectedMode,level="easy",useUno=false){
     clearTimeout(aiTimer);
+    trails=[];
     $("result").hidden=true;
     $("leave").hidden=true;
     mode=selectedMode; difficulty=level; uno=useUno;
@@ -292,6 +294,10 @@ function render(){
         sq.className="square "+((r+c)%2?"dark":"light");
         if(selected&&selected[0]===r&&selected[1]===c) sq.classList.add("selected");
         if(legalMoves.some(m=>m.to[0]===r&&m.to[1]===c)) sq.classList.add("valid");
+        for(const t of trails){
+            if(t.from[0]===r&&t.from[1]===c) sq.classList.add("selected");
+            if(t.path.some(x=>x[0]===r&&x[1]===c)) sq.classList.add("valid");
+        }
         const p=board[r][c];
         if(p){
             const el=document.createElement("div");
@@ -309,6 +315,7 @@ function handleClick(r,c){
     if(selected&&move){executeMove(move);return;}
     const p=board[r][c];
     if(p&&p.color===turn){
+        trails=[];
         legalMoves=getAllLegalMoves(turn).filter(m=>m.from[0]===r&&m.from[1]===c);
         selected=legalMoves.length?[r,c]:null;
         render();
@@ -321,6 +328,7 @@ function executeMove(move){
         history.push({board:cloneBoard(board),turn});
         if(history.length>100) history.shift();
     }
+    if(mode!=="ai"||turn===HUMAN) trails=[];
     const [fr,fc]=move.from,[tr,tc]=move.to;
     const p=board[fr][fc];
     board[fr][fc]=null;
@@ -344,6 +352,7 @@ function executeMove(move){
 function endTurn(){
     steps=0; selected=null; legalMoves=[];
     turn=other(turn);
+    if(turn===CPU) trails=[];
     aiThinking=mode==="ai"&&turn===CPU;
     note=uno?(turn===HUMAN?"請點牌堆抽牌。":"電腦回合..."):"";
     if(!countPieces(turn)||!getAllLegalMoves(turn).length){endGame(other(turn));return;}
@@ -407,8 +416,10 @@ function computerMove(){
     const delay={easy:400,medium:700,hard:1000}[difficulty];
     aiTimer=setTimeout(()=>{
         if(gameOver||turn!==CPU) return;
-        aiThinking=false;
-        executeMove(chooseComputerMove(getAllLegalMoves(CPU)));
+        const move=chooseComputerMove(getAllLegalMoves(CPU));
+        trails.push(move);
+        render();
+        aiTimer=setTimeout(()=>{aiThinking=false;executeMove(move);},900);
     },delay);
 }
 
@@ -439,6 +450,7 @@ function draw(){
 
     if(card.value==="⇄"){
         /* 旋轉 180 度並對調顏色 */
+        trails=[];
         board=board.map((row,r)=>row.map((_,c)=>{
             const p=board[9-r][9-c];
             return p?{king:p.king,color:other(p.color)}:null;
@@ -465,7 +477,7 @@ function undoMove(){
     aiThinking=false;
     let prev=history.pop();
     while(mode==="ai"&&prev.turn!==HUMAN) prev=history.pop();
-    board=prev.board; turn=prev.turn;
+    board=prev.board; turn=prev.turn; trails=[];
     selected=null; legalMoves=[];
     refresh();
 }
